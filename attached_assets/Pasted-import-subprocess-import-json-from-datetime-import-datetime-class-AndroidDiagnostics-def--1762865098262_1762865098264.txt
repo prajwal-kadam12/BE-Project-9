@@ -1,0 +1,111 @@
+import subprocess
+import json
+from datetime import datetime
+
+class AndroidDiagnostics:
+    def __init__(self):
+        self.device_id = self.get_device_id()
+        if not self.device_id:
+            raise Exception("No device found. Make sure USB Debugging is enabled and device is connected.")
+
+    def run_adb(self, command):
+        """Run adb command and return output"""
+        try:
+            result = subprocess.check_output(["adb"] + command, stderr=subprocess.STDOUT)
+            return result.decode("utf-8").strip()
+        except subprocess.CalledProcessError as e:
+            return f"Error: {e.output.decode()}"
+
+    def get_device_id(self):
+        """Get connected device ID"""
+        devices = self.run_adb(["devices"]).splitlines()
+        for line in devices[1:]:
+            if line.strip() and "device" in line:
+                return line.split()[0]
+        return None
+
+    def get_device_info(self):
+        """Basic device info"""
+        info = {
+            "device_id": self.device_id,
+            "model": self.run_adb(["shell", "getprop", "ro.product.model"]),
+            "brand": self.run_adb(["shell", "getprop", "ro.product.brand"]),
+            "manufacturer": self.run_adb(["shell", "getprop", "ro.product.manufacturer"]),
+            "android_version": self.run_adb(["shell", "getprop", "ro.build.version.release"]),
+            "sdk_version": self.run_adb(["shell", "getprop", "ro.build.version.sdk"]),
+            "hardware": self.run_adb(["shell", "getprop", "ro.hardware"]),
+        }
+        return info
+
+    def get_battery_info(self):
+        """Battery diagnostics"""
+        output = self.run_adb(["shell", "dumpsys", "battery"])
+        battery = {}
+        for line in output.splitlines():
+            if ":" in line:
+                key, value = line.split(":", 1)
+                battery[key.strip()] = value.strip()
+        return battery
+
+    def get_installed_apps(self):
+        """Installed apps list"""
+        output = self.run_adb(["shell", "pm", "list", "packages"])
+        apps = [line.replace("package:", "") for line in output.splitlines() if line.strip()]
+        return apps
+
+    def save_report(self, device_info, battery_info, apps):
+        """Save diagnostics to JSON"""
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = f"android_diagnostics_{timestamp}.json"
+
+        report = {
+            "timestamp": timestamp,
+            "device_info": device_info,
+            "battery_info": battery_info,
+            "installed_apps_count": len(apps),
+            "installed_apps": apps[:20]  # limit to 20 for readability
+        }
+
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2, ensure_ascii=False)
+
+        print(f"\n✓ Report saved as {filename}")
+        return filename
+
+
+def main():
+    print("Android Diagnostics Tool")
+    print("="*60)
+
+    try:
+        diag = AndroidDiagnostics()
+
+        # Device Info
+        device_info = diag.get_device_info()
+        print("\nDEVICE INFO:")
+        for k, v in device_info.items():
+            print(f"{k}: {v}")
+
+        # Battery Info
+        battery_info = diag.get_battery_info()
+        print("\nBATTERY INFO:")
+        for k, v in battery_info.items():
+            print(f"{k}: {v}")
+
+        # Installed Apps
+        apps = diag.get_installed_apps()
+        print(f"\nTotal Installed Apps: {len(apps)}")
+
+        # Save Report
+        diag.save_report(device_info, battery_info, apps)
+
+    except Exception as e:
+        print(f"Error: {e}")
+        print("Troubleshooting:")
+        print("1. Ensure USB Debugging is enabled on your Android device.")
+        print("2. Allow the USB Debugging prompt on the phone.")
+        print("3. Run 'adb devices' to confirm connection.")
+
+
+if __name__ == "__main__":
+    main()

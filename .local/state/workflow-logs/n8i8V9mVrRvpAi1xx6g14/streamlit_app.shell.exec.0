@@ -1,0 +1,10 @@
+[0m
+[34m[1m  You can now view your Streamlit app in your browser.[0m
+[0m
+[34m  URL: [0m[1mhttp://0.0.0.0:5000[0m
+[0m
+2026-04-27 05:03:43 - battery_monitor - INFO - Logger 'battery_monitor' initialized at level INFO
+[34m  Stopping...[0m
+I0427 05:10:30.356000 1320 torch/_subclasses/fake_tensor.py:3171] FakeTensor cache stats:
+I0427 05:10:30.357000 1320 torch/_subclasses/fake_tensor.py:3172]   cache_hits: 0
+I0427 05:10:30.357000 1320 torch/_subclasses/fake_tensor.py:3173]   cache_misses: 0

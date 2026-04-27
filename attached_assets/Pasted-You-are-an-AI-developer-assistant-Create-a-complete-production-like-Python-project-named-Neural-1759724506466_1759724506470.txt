@@ -1,0 +1,123 @@
+You are an AI developer assistant. Create a complete, production-like Python project named **"Neural Network-based SOH Monitoring and RUL Prediction of Lithium-Ion Batteries"**. The project must be runnable on Replit and include code, docs, and a simple attractive Streamlit web UI that allows users to upload cycle data and get SOH + RUL predictions. Follow the exact requirements below and produce clean, well-commented code files matching the folder structure described. Provide a `requirements.txt`, a clear `README.md`, and example commands.
+
+**High-level goals**
+
+* Load NASA Lithium-Ion Battery datasets (B0005, B0006, B0018). Provide helper script to download or parse provided CSV/Mat files. Keep dataset-loading robust and documented.
+* Preprocess SOH signals with CEEMDAN for denoising, then normalize features. Implement sliding-window construction for time-series supervised learning.
+* Implement a **PA-LSTM**: Particle Swarm Optimization + Attention + LSTM:
+
+  * LSTM layers for sequence feature extraction.
+  * An Attention layer to weight timesteps/features from the sliding window.
+  * A final regression head to predict next-cycle SOH (single value).
+  * Allow configuration: hidden_units, window_size, batch_size, learning_rate, dropout, number of LSTM layers.
+* Implement hyperparameter optimization with **Particle Swarm Optimization (PSO)** (use `pyswarms`). The PSO should tune at least: hidden units, window size, and batch size.
+* Add **incremental learning** functionality: after initial training, allow the model to be fine-tuned on newly arrived cycle data (low LR, few epochs, optional replay buffer).
+* Provide baseline models: Simple LSTM (no attention), vanilla RNN, and an RVM baseline (if `sklearn-rvm` available). If RVM package is unavailable, implement a fallback baseline using `BayesianRidge` or `SVR` and document the fallback.
+* Implement evaluation:
+
+  * RMSE for SOH predictions.
+  * RUL error metric: |predicted_RUL - actual_RUL|.
+  * Plots: actual vs predicted SOH curves, predicted vs actual RUL scatter, attention weights heatmap.
+* RUL estimation logic: starting from most recent cycle, repeatedly predict next-cycle SOH until SOH ≤ 0.7 * nominal_capacity. Count the number of predicted cycles — that is predicted RUL.
+* Create training scripts with CLI options (fast/quick mode for demo and full mode for experiments). Save model checkpoints.
+
+**Preprocessing requirements**
+
+* Use **CEEMDAN** to denoise SOH time-series (provide wrapper in `preprocessing.py`). Use `PyEMD` CEEMDAN class if available; otherwise include fallback instructions (EEMD or simple smoothing).
+* After CEEMDAN denoising, apply MinMax scaling or Standard scaling (configurable).
+* Implement sliding-window generator that outputs `(X, y)` suitable for LSTM training. X shape = (batch, window_size, features).
+
+**PSO tuning**
+
+* Implement a `pso_tuner.py` module that:
+
+  * Defines a compact search space for the hyperparams (reasonable bounds).
+  * Runs PSO to find best hyperparameters minimizing validation RMSE.
+  * Logs PSO progress and final chosen hyperparameters to `logs/`.
+
+**Model implementation details**
+
+* Implement a PyTorch module `PALSTM`:
+
+  * `LSTM` encoder (stacked LSTM layers).
+  * A custom `Attention` layer that computes attention across the time dimension and returns weighted context.
+  * A `Linear` head to output predicted SOH.
+  * Support device (cpu/cuda) selection.
+* Provide clear docstrings and typing hints.
+
+**Training**
+
+* Implement `train.py` with:
+
+  * Data loading, preprocessing, creation of datasets/dataloaders.
+  * PSO hyperparameter run (optional flag).
+  * Training loop with validation and model checkpointing.
+  * Incremental update function: `update_with_new_cycles(model, new_data, lr=1e-4, epochs=5)`.
+* Include deterministic seed options for reproducibility.
+
+**Evaluation & Visualization**
+
+* Implement `eval.py` that:
+
+  * Loads trained models and test splits.
+  * Computes RMSE and RUL error.
+  * Produces publication-ready plots (save to `figures/`) and interactive Plotly graphs for the Streamlit UI.
+  * Save a CSV summary comparing models.
+
+**Streamlit web app**
+
+* Build `app/streamlit_app.py` — simple and attractive UI:
+
+  * Left panel: controls (upload CSV, choose model, choose quick/advanced mode).
+  * Main area: show uploaded SOH curve, CEEMDAN-denoised curve, predicted next SOH, predicted RUL, and attention heatmap.
+  * A comparison area to show baseline predictions and metrics.
+  * Provide a small 'How to use' modal/text that explains failure threshold (70% of nominal capacity), incremental learning option, and tips to increase battery life (short bullet list).
+* UI requirements:
+
+  * Clean, minimalist layout; use Streamlit’s wide layout and columns for presentation.
+  * Use Plotly for interactive charts (zoom/pan) and a pleasing color palette.
+  * Add small CSS tweaks (via `st.markdown` with `<style>`) to make it look more attractive — but keep it light and Replit-friendly.
+* When a user uploads their CSV, run the same preprocessing pipeline and display results.
+
+**Documentation**
+
+* `README.md` must contain:
+
+  * Project description and research goals.
+  * Setup instructions (pip install -r requirements.txt), example commands, and how to run Streamlit app.
+  * Brief explanation of CEEMDAN, attention mechanism, PSO, incremental learning, and RUL logic.
+  * Notes on hardware requirements and sample runtime expectations on Replit.
+
+**Developer-friendly extras**
+
+* Provide a Jupyter notebook `notebooks/00_EDA_and_preprocess.ipynb` that visualizes raw cycles, CEEMDAN components, and shows example training run.
+* Provide `run_experiment.sh` convenience script to reproduce a demo run (download dataset, preprocess, train for a few epochs, evaluate, start streamlit).
+* Provide unit-test style checks (small scripts) that validate shapes and model forward pass (optional but preferred).
+
+**Packaging**
+
+* `requirements.txt` with all required packages and pinned versions where reasonable.
+* Clear error handling and informative logs.
+
+**Important UX/content note (user request)**
+
+* Do NOT include an extensive dashboard page with "lifetime analytics" and long manuals. Keep the app **simple** and focused: upload, visualize, predict, incremental update. But add a concise "How to use" and "Tips to increase battery life" info panel in the app as a single page/modal.
+
+**Deliverable expectations from you (the AI)**
+
+* Create the repository structure and all source code files described above.
+* Ensure code is runnable on Replit without extra configuration beyond `pip install -r requirements.txt`.
+* Provide concise comments where domain-specific choices are made (e.g., CEEMDAN parameters, PSO bounds).
+* If any chosen package is niche and sometimes not available on Replit, include a fallback option in code and clearly document it in README.
+
+**Aesthetic / UI requirements for Streamlit**
+
+* Minimal, modern, flat look.
+* Use a neutral light background with two accent colors (choose a pleasing pair).
+* Header with project title and short one-line tagline.
+* Use icons or small images for sections (optional).
+* Ensure mobile / narrow column compatibility for Replit's preview screen.
+
+**Finish by creating a single `README.md` and one command to run the whole demo** (e.g., `bash run_experiment.sh`) that will run a quick demo and launch Streamlit.
+
+Make the code clean, modular, and well-documented so a final-year student can understand and extend it.

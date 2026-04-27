@@ -1,0 +1,124 @@
+Dashboard
+
+Show live battery data using systeminformation:
+
+Battery Percentage
+
+Charging / Discharging Status
+
+Cycle Count
+
+Current Capacity & Design Capacity
+
+Battery Health %
+
+Estimated Time Remaining
+
+Temperature & Voltage
+
+2. Battery Health Guide
+
+A static information page with battery care tips (e.g., keep between 20–80%, avoid overheating, etc.).
+
+3. Battery Data
+
+Save collected data (every 30 or 60 mins) in a local SQLite or JSON database.
+
+Data fields:
+
+Timestamp
+
+Battery %
+
+Charging status
+
+Cycle Count
+
+Current & Design Capacity
+
+Temperature
+
+Voltage
+
+4. Analysis
+
+Calculate and display:
+
+Battery Health % = (Current Capacity / Design Capacity) × 100
+
+Discharge Rate = Δ% / ΔTime
+
+Wear Level = 100 - Battery Health
+
+Show trend charts:
+
+Battery % vs Time
+
+Battery Health % vs Day
+
+Discharge Rate vs Time
+
+If no data is available, show the message:
+“⚠️ No data loaded. Please upload or collect data from the sidebar.”
+
+5. Predictions
+
+Predict future battery health using Linear Regression on Cycle Count vs Health %.
+
+Formula: Health = m × CycleCount + c
+
+Predict runtime (remaining battery life) using discharge rate:
+
+Time Remaining = Current% / DischargeRate
+
+Optional: add Polynomial Regression for non-linear health degradation.
+
+6. Configuration
+
+Allow user to:
+
+Enable/disable auto data collection
+
+Set data collection interval (minutes)
+
+Export battery data as CSV
+
+Show alert when health < 70%
+
+🔬 Backend Tasks
+
+Create REST API endpoints:
+
+/api/battery/live → Fetch live system battery info
+
+/api/battery/store → Save collected data
+
+/api/battery/history → Get all stored data for charts
+
+/api/battery/predict → Run regression and return predictions
+
+🧮 Formulas to Use
+
+Battery Health = (Current Capacity / Design Capacity) × 100
+
+Discharge Rate = (Battery% Drop) / (Time in Hours)
+
+Remaining Time = (Current%) / (Discharge Rate)
+
+Wear Level = 100 - Health
+
+Regression Equation = y = m*x + c
+
+🧩 Algorithm Steps
+
+Collect battery data every fixed interval using systeminformation.
+
+Store the readings into SQLite or JSON with timestamps.
+
+Calculate discharge rate, health, and wear level.
+
+Plot graphs using Chart.js.
+
+Use Linear Regression (or Polynomial Regression) to predict future health degradation.
+
+Display alerts when battery health < 70% or runtime < 1 hour.

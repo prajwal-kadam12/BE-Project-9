@@ -1,0 +1,56 @@
+[0m
+[34m[1m  You can now view your Streamlit app in your browser.[0m
+[0m
+[34m  URL: [0m[1mhttp://0.0.0.0:5000[0m
+[0m
+2026-04-27 05:22:07 - battery_monitor - INFO - Logger 'battery_monitor' initialized at level INFO
+[31m──[0m[31m────────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────────[0m[31m──[0m
+[31m [0m [2m/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/sc[0m [31m [0m
+[31m [0m [2mriptrunner/[0m[1mexec_code.py[0m:128 in exec_func_with_error_handling                         [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/streamlit/runtime/sc[0m [31m [0m
+[31m [0m [2mriptrunner/[0m[1mscript_runner.py[0m:669 in code_to_exec                                      [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/runner/workspace/app/[0m[1mstreamlit_app.py[0m:4005 in <module>                         [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/runner/workspace/app/[0m[1mstreamlit_app.py[0m:4001 in main                             [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m   [2m3998 [0m[2m│   [0mmain()                                                                    [31m [0m
+[31m [0m   [2m3999 [0m                                                                              [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/runner/workspace/app/[0m[1mstreamlit_app.py[0m:347 in run                               [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m   [2m 344 [0m[2m│   │   [0m[96mself[0m.show_user_info_dialog()                                          [31m [0m
+[31m [0m   [2m 345 [0m[2m│   │   [0m                                                                      [31m [0m
+[31m [0m   [2m 346 [0m[2m│   │   [0m[96mself[0m.render_sidebar()                                                 [31m [0m
+[31m [0m [31m❱ [0m 347 [2m│   │   [0m[1;4;96mself[0m[1;4m.render_main_content()[0m                                            [31m [0m
+[31m [0m   [2m 348 [0m[2m│   [0m                                                                          [31m [0m
+[31m [0m   [2m 349 [0m[2m│   [0m[94mdef[0m[90m [0m[92mrender_header[0m([96mself[0m):                                                  [31m [0m
+[31m [0m   [2m 350 [0m[2;90m│   │   [0m[33m"""Render top navigation bar."""[0m                                      [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/runner/workspace/app/[0m[1mstreamlit_app.py[0m:530 in render_main_content               [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m   [2m 527 [0m[2m│   │   [0m[94melif[0m current_page == [33m"[0m[33mPredictions[0m[33m"[0m:                                   [31m [0m
+[31m [0m   [2m 528 [0m[2m│   │   │   [0m[96mself[0m.render_predictions_page()                                    [31m [0m
+[31m [0m   [2m 529 [0m[2m│   │   [0m[94melif[0m current_page == [33m"[0m[33mMobileDiagnostics[0m[33m"[0m:                             [31m [0m
+[31m [0m [31m❱ [0m 530 [2m│   │   │   [0m[1;4;96mself[0m[1;4m.render_mobile_diagnostics_page()[0m                             [31m [0m
+[31m [0m   [2m 531 [0m[2m│   │   [0m[94melif[0m current_page == [33m"[0m[33mConfiguration[0m[33m"[0m:                                 [31m [0m
+[31m [0m   [2m 532 [0m[2m│   │   │   [0m[96mself[0m.render_configuration_page()                                  [31m [0m
+[31m [0m   [2m 533 [0m[2m│   │   [0m[94melse[0m:                                                                 [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m [2m/home/runner/workspace/app/[0m[1mstreamlit_app.py[0m:866 in render_mobile_diagnostics_page    [31m [0m
+[31m [0m                                                                                      [31m [0m
+[31m [0m   [2m 863 [0m[2m│   │   │   │   [0m)                                                             [31m [0m
+[31m [0m   [2m 864 [0m[2m│   │   │   │   [0m[94mif[0m st.button([33m"[0m[33mTry USB Connection[0m[33m"[0m, key=[33m"[0m[33mbtn_android_usb[0m[33m"[0m):    [31m [0m
+[31m [0m   [2m 865 [0m[2m│   │   │   │   │   [0m[94mwith[0m st.spinner([33m"[0m[33mTrying ADB...[0m[33m"[0m):                         [31m [0m
+[31m [0m [31m❱ [0m 866 [2m│   │   │   │   │   │   [0m[94mtry[0m:                                                  [31m [0m
+[31m [0m   [2m 867 [0m[2m│   │   │   │   │   │   │   [0mandroid = AndroidDiagnostics()                    [31m [0m
+[31m [0m   [2m 868 [0m[2m│   │   │   │   │   │   │   [0m[94mif[0m [95mnot[0m android.check_connection():                [31m [0m
+[31m [0m   [2m 869 [0m[2m│   │   │   │   │   │   │   │   [0mst.error([33m"[0m[33m❌ No Android device found over USB[0m [31m [0m
+[31m────────────────────────────────────────────────────────────────────────────────────────[0m
+[1;91mAttributeError: [0m[32m'BatteryMonitorApp'[0m object has no attribute [32m'_render_usb_scan_block'[0m
+[34m  Stopping...[0m
+I0427 05:27:58.023000 3017 torch/_subclasses/fake_tensor.py:3171] FakeTensor cache stats:
+I0427 05:27:58.023000 3017 torch/_subclasses/fake_tensor.py:3172]   cache_hits: 0
+I0427 05:27:58.024000 3017 torch/_subclasses/fake_tensor.py:3173]   cache_misses: 0

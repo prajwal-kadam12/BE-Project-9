@@ -1,0 +1,14 @@
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+[0m
+[0m
+[34m[1m  You can now view your Streamlit app in your browser.[0m
+[0m
+[34m  URL: [0m[1mhttp://0.0.0.0:5000[0m
+[0m
+2026-04-27 05:02:55 - battery_monitor - INFO - Logger 'battery_monitor' initialized at level INFO
+2026-04-27 05:03:22.119 An update to the [server] config option section was detected. To have these changes be reflected, please restart streamlit.
+[34m  Stopping...[0m
+I0427 05:03:26.879000 1169 torch/_subclasses/fake_tensor.py:3171] FakeTensor cache stats:
+I0427 05:03:26.879000 1169 torch/_subclasses/fake_tensor.py:3172]   cache_hits: 0
+I0427 05:03:26.880000 1169 torch/_subclasses/fake_tensor.py:3173]   cache_misses: 0
